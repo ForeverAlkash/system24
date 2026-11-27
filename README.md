@@ -8,9 +8,10 @@ TUI look: neutral greys, one purple accent, DM Mono everywhere, square corners, 
 |---|---|
 | ![Home tab](screenshots/hometab.png) | ![Wallpaper picker](screenshots/wallpapers.png) |
 | ![System search](screenshots/launcher.png) | ![Spotify](screenshots/spotify.png) |
-| ![Discord](screenshots/discord.png) | |
+| ![Discord](screenshots/discord.png) | ![Lock screen](screenshots/lock.png) |
+| ![PLM login](screenshots/plm.png) | |
 
-Home tab · wallpaper picker · system search · Spotify (spicetify) · Discord
+Home tab · wallpaper picker · system search · Spotify (spicetify) · Discord · lock screen · PLM login
 
 ## Install
 
@@ -25,6 +26,23 @@ Requires the shell from [ForeverAlkash/rice](https://github.com/ForeverAlkash/ri
 A theme file is a single JSON: colours (with a `map` onto the shell's tokens), an accent spectrum, shape (rounding/borders/flat/labels) and fonts — see the rice repo's [`themes/README.md`](https://github.com/ForeverAlkash/rice) for the format. Drop another JSON into `themes/` and it shows up in the picker.
 
 Discord and Spotify here run refact0r's own [system24 themes](https://github.com/refact0r/system24) to match.
+
+## Lock screens
+
+Two login surfaces follow the theme as well:
+
+- **The shell's lock screen** (preview with `qs ipc call lock preview`) drops the
+  blurred wallpaper for a flat themed surface with the system24 frame while a flat theme
+  is on — prism keeps the wallpaper look.
+- **PLM** (Prism Login Manager, the greetd greeter) has a theme in `plm-system24/`: the
+  same palette as a console login with a tmux-style status bar. Install and activate:
+
+  ```bash
+  sudo plm theme install plm-system24 --activate
+  ```
+
+  The greeter sees only system-wide fonts, so DM Mono has to be installed there:
+  `fonts/` → `/usr/share/fonts` (or any font dir), then `fc-cache -f`.
 
 ## Credits
 

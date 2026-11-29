@@ -1,0 +1,5 @@
+[config]
+
+[templates.system24-accent]
+input_path = "/home/chick/.config/quickshell/themes/system24/matugen/accent.lua"
+output_path = "/home/chick/.config/quickshell/.state/system24-accent.lua"

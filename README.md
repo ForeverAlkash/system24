@@ -2,7 +2,7 @@
 
 A [quickshell](https://quickshell.outfoxxed.me) theme port of [refact0r's system24](https://github.com/refact0r/system24) for my [rice](https://github.com/ForeverAlkash/rice) — a Prism fork (Hyprland shell) with a JSON theme engine.
 
-TUI look: neutral greys, one purple accent, DM Mono everywhere, square corners, 2px borders, flat opaque panels, fieldset-style labels on every card. The colours are the original `:root` palette verbatim (`oklch` values, converted at load time — no recomputation) — except the main accent: the wallpaper's dominant colour is extracted through matugen on every wallpaper switch and becomes the accent (window borders, title bar text), so the TUI look stays but the accent always matches your wallpaper.
+TUI look: neutral greys, one purple accent, DM Mono everywhere, square corners, 2px borders, flat opaque panels, fieldset-style labels on every card. The colours are the original `:root` palette verbatim (`oklch` values, converted at load time — no recomputation). The shell accent (window borders, title bar text) is the one living part: it always follows the most prominent non-grey colour of the current wallpaper.
 
 | | |
 |---|---|

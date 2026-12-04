@@ -1,16 +1,20 @@
-# system24 — the shell palette and the GTK colours are fixed system24 values.
-# The wallpaper accent lives in the shell engine (quantizer), not here.
+# system24 — the shell palette and the GTK colours are fixed system24 values;
+# the one thing taken from the wallpaper is matugen's dominant colour
+# (source_color in the palette template), which the theme's accent follows.
+#
+# Paths are relative to this file, so a cloned theme needs no editing: the
+# folder is ~/.config/quickshell/themes/system24/matugen/.
 
 [config]
 
 [templates.system24-colors]
-input_path = '/home/<you>/.config/quickshell/themes/system24/matugen/system24-colors.lua'
-output_path = '/home/<you>/.config/quickshell/.state/colors.lua'
+input_path = 'system24-colors.lua'
+output_path = '../../../.state/colors.lua'
 
 [templates.system24-gtk-3]
-input_path = '/home/<you>/.config/quickshell/themes/system24/matugen/system24-gtk.css'
-output_path = '/home/<you>/.config/gtk-3.0/colors.css'
+input_path = 'system24-gtk.css'
+output_path = '../../../../gtk-3.0/colors.css'
 
 [templates.system24-gtk-4]
-input_path = '/home/<you>/.config/quickshell/themes/system24/matugen/system24-gtk.css'
-output_path = '/home/<you>/.config/gtk-4.0/colors.css'
+input_path = 'system24-gtk.css'
+output_path = '../../../../gtk-4.0/colors.css'

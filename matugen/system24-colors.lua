@@ -1,6 +1,7 @@
--- system24 palette — written by matugen on theme activation, read live by
--- Quickshell (common/Theme.qml). The whole palette is fixed: nothing here
--- depends on the wallpaper, so the shell and its fallbacks stay TUI-consistent.
+-- system24 palette — written by matugen, read live by Quickshell
+-- (common/Theme.qml, Themes.qml). Every colour is a fixed system24 value so the
+-- shell and its fallbacks stay TUI-consistent, except source_color: the
+-- wallpaper's dominant colour, which the theme's accent ladder takes after.
 
 local M = {}
 
@@ -34,7 +35,7 @@ M.secondary_fixed_dim = "rgba(262626ff)"
 M.on_secondary_fixed = "rgba(eeeeeeff)"
 M.on_secondary_fixed_variant = "rgba(eeeeeeff)"
 M.shadow = "rgba(000000ff)"
-M.source_color = "rgba(b589d6ff)"
+M.source_color = "rgba({{colors.source_color.default.hex_stripped}}ff)"
 M.surface = "rgba(1d1d1dff)"
 M.surface_bright = "rgba(303030ff)"
 M.surface_container = "rgba(141414ff)"

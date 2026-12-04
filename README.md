@@ -2,7 +2,7 @@
 
 A [quickshell](https://quickshell.outfoxxed.me) theme port of [refact0r's system24](https://github.com/refact0r/system24) for my [rice](https://github.com/ForeverAlkash/rice) — a Prism fork (Hyprland shell) with a JSON theme engine.
 
-TUI look: neutral greys, one purple accent, DM Mono everywhere, square corners, 2px borders, flat opaque panels, fieldset-style labels on every card. The colours are the original `:root` palette verbatim (`oklch` values, converted at load time — no recomputation). The shell accent (window borders, title bar text) is the one living part: it always follows the most prominent non-grey colour of the current wallpaper.
+TUI look: neutral greys, one accent, DM Mono everywhere, square corners, 2px borders, flat opaque panels, fieldset-style labels on every card. The colours are the original `:root` palette verbatim (`oklch` values, converted at load time — no recomputation). The accent is the one living part, and matugen drives it: on every wallpaper switch matugen ranks the wallpaper's colours, and the accent — tiles, window borders, title bar text — takes the first one that is neither grey nor black. On a monochrome wallpaper it stays the original purple.
 
 | | |
 |---|---|
@@ -17,13 +17,16 @@ Home tab · wallpaper picker · system search · Spotify (spicetify) · Discord 
 
 Requires the shell from [ForeverAlkash/rice](https://github.com/ForeverAlkash/rice) (it carries the theme engine, `common/Themes.qml`).
 
-1. Copy `system24.json` into `~/.config/quickshell/themes/` and the fonts into `~/.config/quickshell/themes/fonts/`.
+1. Clone it as a theme folder:
+   ```bash
+   git clone https://github.com/ForeverAlkash/system24 ~/.config/quickshell/themes/system24
+   ```
 2. Pick it in dashboard → Settings → Theme (it writes `user.theme` in `config.json`), or:
    ```bash
    qs ipc call theme use system24
    ```
 
-A theme file is a single JSON: colours (with a `map` onto the shell's tokens), an accent spectrum, shape (rounding/borders/flat/labels) and fonts — see the rice repo's [`themes/README.md`](https://github.com/ForeverAlkash/rice) for the format. Drop another JSON into `themes/` and it shows up in the picker.
+The theme is a folder: `system24.json` (colours with a `map` onto the shell's tokens, an accent spectrum, shape and fonts), its `fonts/`, and `matugen/` — the config the shell hands to matugen on every wallpaper switch while the theme is on. Its paths are relative to the folder, so nothing needs editing. The flat file alone (`prism theme install <url to system24.json>`) works too, but brings no matugen: the accent then stays purple. See the rice repo's [`themes/README.md`](https://github.com/ForeverAlkash/rice) for the format.
 
 Discord and Spotify here run refact0r's own [system24 themes](https://github.com/refact0r/system24) to match.
 
